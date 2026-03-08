@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hanabi</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Lobby View -->
+  <div id="lobby" class="view active">
+    <div class="lobby-container">
+      <h1 class="title">Hanabi</h1>
+      <p class="subtitle">A cooperative card game</p>
+
+      <div id="lobby-join" class="lobby-panel">
+        <div class="input-group">
+          <label for="player-name">Your Name</label>
+          <input type="text" id="player-name" placeholder="Enter your name" maxlength="16" autocomplete="off">
+        </div>
+        <div class="button-row">
+          <button id="btn-create" class="btn btn-primary">Create Room</button>
+          <span class="or-divider">or</span>
+          <div class="join-group">
+            <input type="text" id="room-code-input" placeholder="ABCD" maxlength="4" class="code-input" autocomplete="off">
+            <button id="btn-join" class="btn btn-secondary">Join</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="lobby-room" class="lobby-panel hidden">
+        <div class="room-code-display">
+          Room Code: <span id="display-code" class="code"></span>
+        </div>
+        <div class="player-list" id="player-list"></div>
+        <button id="btn-start" class="btn btn-primary hidden">Start Game</button>
+        <p class="waiting-text" id="waiting-text">Waiting for host to start...</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Global error toast (visible in all views) -->
+  <div id="error-message" class="error-toast hidden"></div>
+
+  <!-- Game View -->
+  <div id="game" class="view">
+    <div class="game-layout">
+      <!-- Header bar -->
+      <div class="game-header">
+        <div class="header-left">
+          <span class="game-title">Hanabi</span>
+          <span class="room-code-small" id="game-room-code"></span>
+        </div>
+        <div class="header-center">
+          <div class="token-display">
+            <div class="token-group" id="clue-tokens" title="Clue tokens">
+              <span class="token-label">Clues</span>
+              <div class="token-dots"></div>
+            </div>
+            <div class="token-group" id="fuse-tokens" title="Fuse tokens">
+              <span class="token-label">Fuses</span>
+              <div class="token-dots"></div>
+            </div>
+          </div>
+        </div>
+        <div class="header-right">
+          <span class="score-display">Score: <strong id="score-value">0</strong>/25</span>
+          <span class="deck-display">Deck: <strong id="deck-value">0</strong></span>
+        </div>
+      </div>
+
+      <!-- Other players' hands -->
+      <div class="other-players" id="other-players"></div>
+
+      <!-- Center area: stacks + discard -->
+      <div class="center-area">
+        <div class="play-stacks" id="play-stacks"></div>
+        <div class="discard-area">
+          <div class="discard-label">Discard Pile</div>
+          <div class="discard-pile" id="discard-pile"></div>
+        </div>
+      </div>
+
+      <!-- Your hand -->
+      <div class="my-hand-area">
+        <div class="my-hand-label" id="my-hand-label">Your Hand</div>
+        <div class="my-hand" id="my-hand"></div>
+        <div class="action-buttons" id="action-buttons">
+          <button class="btn btn-play" id="btn-play-card" disabled>Play</button>
+          <button class="btn btn-discard" id="btn-discard-card" disabled>Discard</button>
+        </div>
+      </div>
+
+      <!-- Action log -->
+      <div class="action-log" id="action-log">
+        <div class="log-header">Game Log</div>
+        <div class="log-entries" id="log-entries"></div>
+      </div>
+
+      <!-- Clue modal -->
+      <div class="clue-modal hidden" id="clue-modal">
+        <div class="clue-modal-content">
+          <div class="clue-modal-header">
+            Give a clue to <strong id="clue-target-name"></strong>
+          </div>
+          <div class="clue-options">
+            <div class="clue-section">
+              <span class="clue-section-label">Color</span>
+              <div class="clue-buttons" id="clue-color-buttons"></div>
+            </div>
+            <div class="clue-section">
+              <span class="clue-section-label">Number</span>
+              <div class="clue-buttons" id="clue-number-buttons"></div>
+            </div>
+          </div>
+          <button class="btn btn-cancel" id="btn-cancel-clue">Cancel</button>
+        </div>
+      </div>
+
+      <!-- Last round banner -->
+      <div class="last-round-banner hidden" id="last-round-banner">
+        Final Round! <span id="last-round-turns"></span> turns remaining
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Overlay -->
+  <div id="game-over" class="overlay hidden">
+    <div class="overlay-content">
+      <h2 id="game-over-title"></h2>
+      <div class="final-score" id="final-score"></div>
+      <div class="final-stacks" id="final-stacks"></div>
+      <button class="btn btn-primary" id="btn-new-game">Back to Lobby</button>
+    </div>
+  </div>
+
+  <!-- Disconnection overlay -->
+  <div id="disconnect-overlay" class="overlay hidden">
+    <div class="overlay-content">
+      <h2>Player Disconnected</h2>
+      <p id="disconnect-message"></p>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/renderer.js"></script>
+  <script src="/js/client.js"></script>
+</body>
+</html>

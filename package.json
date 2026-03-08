@@ -1,0 +1,14 @@
+{
+  "name": "hanabi",
+  "version": "1.0.0",
+  "description": "Browser-based multiplayer Hanabi card game",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "socket.io": "^4.7.5"
+  }
+}
